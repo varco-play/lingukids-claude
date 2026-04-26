@@ -2,8 +2,11 @@
    NAVBAR SCROLL
 =========================== */
 const navbar = document.getElementById('navbar');
+const tickerWrap = document.querySelector('.ticker-wrap');
 window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 60);
+  const isScrolled = window.scrollY > 10;
+  navbar.classList.toggle('scrolled', isScrolled);
+  tickerWrap.classList.toggle('ticker-hidden', isScrolled);
 }, { passive: true });
 
 /* ===========================

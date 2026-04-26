@@ -242,11 +242,17 @@ img { max-width: 100%; display: block; }
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 1001;
-  background: linear-gradient(90deg, var(--purple), #a855f7, var(--purple));
-  overflow: hidden;
   height: 40px;
   display: flex;
   align-items: center;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--purple), #a855f7, var(--purple));
+  transition: transform .35s ease, opacity .35s ease;
+}
+.ticker-wrap.ticker-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
 }
 .ticker {
   display: flex;
@@ -585,9 +591,21 @@ img { max-width: 100%; display: block; }
   box-shadow: var(--shadow-lg);
 }
 .about-icon {
-  font-size: 2.4rem;
-  margin-bottom: 16px;
-  display: block;
+  width: 60px;
+  height: 60px;
+  background: var(--purple-l);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--purple);
+  flex-shrink: 0;
+  transition: background .2s, color .2s;
+}
+.about-card:hover .about-icon {
+  background: var(--purple);
+  color: var(--white);
 }
 .about-card h3 {
   font-size: 1.2rem;
@@ -957,8 +975,8 @@ img { max-width: 100%; display: block; }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.3rem;
   flex-shrink: 0;
+  color: var(--white);
 }
 .cl-label {
   display: block;
@@ -1119,45 +1137,77 @@ img { max-width: 100%; display: block; }
 /* ===========================
    RESPONSIVE
 =========================== */
+
+/* ── Desktop large (1280px+) ── */
+@media (min-width: 1280px) {
+  .hero { gap: 60px; }
+  .hero-content { max-width: 580px; }
+  .owl-body { width: 220px; height: 240px; }
+}
+
+/* ── Tablet landscape (901px–1100px) ── */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .hero { padding: 150px 40px 100px; gap: 32px; }
+  .contact-wrap { padding: 48px 40px; gap: 40px; }
+}
+
+/* ── Tablet portrait & small laptop (601px–900px) ── */
 @media (max-width: 900px) {
   .hero {
     flex-direction: column;
-    padding: 140px 24px 80px;
+    padding: 130px 28px 80px;
     text-align: center;
   }
-  .hero-content { max-width: 100%; }
+  .hero-content { max-width: 600px; margin: 0 auto; }
   .hero-actions { justify-content: center; }
   .hero-stats { justify-content: center; }
   .hero-sub br { display: none; }
-  .hero-visual { margin-top: 48px; }
+  .hero-visual { margin-top: 40px; }
   .mascot-bubble { top: -30px; right: -10px; }
+
+  /* Two-column grids on tablet */
+  .about-grid { grid-template-columns: 1fr 1fr; }
+  .programs-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
 
   .contact-wrap {
     grid-template-columns: 1fr;
-    padding: 40px 28px;
-    gap: 36px;
+    padding: 40px 32px;
+    gap: 32px;
   }
   .contact-title br { display: none; }
 
   .nav-links { display: none; }
   .burger { display: flex; }
   .floating-call { display: flex; }
+
+  .section-title { font-size: 2rem; }
 }
 
+/* ── Mobile (≤600px) ── */
 @media (max-width: 600px) {
+  .hero { padding: 120px 20px 70px; }
   .hero-title { font-size: 2rem; }
   .about-grid { grid-template-columns: 1fr; }
   .programs-grid { grid-template-columns: 1fr; }
   .why-grid { grid-template-columns: 1fr; }
-  .testi-card { flex: 0 0 280px; }
-  .hero-actions { flex-direction: column; align-items: center; }
+  .testi-card { flex: 0 0 calc(100vw - 56px); }
+  .hero-actions { flex-direction: column; align-items: stretch; }
   .btn { width: 100%; justify-content: center; }
-  .contact-form { padding: 24px 20px; }
-  .contact-wrap { border-radius: 20px; }
+  .contact-form { padding: 24px 18px; }
+  .contact-wrap { border-radius: 20px; padding: 32px 20px; }
+  .about { padding: 72px 0; }
+  .why { padding: 72px 0; }
+  .contact { padding: 72px 0; }
+  .programs { padding: 90px 0; }
+  .testimonials { padding: 90px 0 72px; }
 }
 
+/* ── Small phone (≤400px) ── */
 @media (max-width: 400px) {
   .hero-title { font-size: 1.75rem; }
-  .section-title { font-size: 1.7rem; }
+  .section-title { font-size: 1.6rem; }
   .owl-body { width: 160px; height: 180px; }
+  .hero-stats { gap: 16px; }
+  .stat-num { font-size: 1.6rem; }
 }
