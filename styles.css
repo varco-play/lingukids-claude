@@ -1175,6 +1175,7 @@ img { max-width: 100%; display: block; }
     padding: 40px 32px;
     gap: 32px;
   }
+  .contact-right { order: -1; }
   .contact-title br { display: none; }
 
   .nav-links { display: none; }
